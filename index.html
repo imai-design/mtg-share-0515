@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>ドラえもんAIプロジェクト 会議サマリー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Shippori+Mincho:wght@500;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f4f1ea;
+  --bg-dark: #1a1a1a;
+  --ink: #1a1a1a;
+  --paper: #fefcf7;
+  --accent: #e8453c;
+  --accent-2: #2d5fa8;
+  --accent-3: #f5b800;
+  --accent-4: #4a8b3f;
+  --muted: #8a8580;
+  --line: #d4cfc4;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  position: relative;
+  padding: 60px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: 
+    radial-gradient(circle at 20% 30%, rgba(232, 69, 60, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(45, 95, 168, 0.08) 0%, transparent 50%),
+    var(--bg);
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  color: var(--accent);
+  margin-bottom: 24px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.2s forwards;
+}
+
+.hero h1 {
+  font-family: 'Shippori Mincho', serif;
+  font-size: clamp(48px, 8vw, 120px);
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 32px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.4s forwards;
+  position: relative;
+  z-index: 1;
+}
+
+.hero h1 .accent {
+  color: var(--accent);
+  position: relative;
+  display: inline-block;
+}
+
+.hero h1 .accent::after {
+  content: '';
+  position: absolute;
+  bottom: 8px;
+  left: 0;
+  right: 0;
+  height: 12px;
+  background: var(--accent-3);
+  z-index: -1;
+  opacity: 0.4;
+}
+
+.hero-subtitle {
+  font-size: 18px;
+  max-width: 600px;
+  color: var(--muted);
+  margin-bottom: 48px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.6s forwards;
+}
+
+.hero-meta {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.8s forwards;
+}
+
+.hero-meta-item span:first-child {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  margin-bottom: 6px;
+}
+
+.hero-meta-item span:last-child {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 40px;
+  left: 40px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  opacity: 0;
+  animation: fadeUp 0.8s 1s forwards, bounce 2s 1.5s infinite;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+/* Floating decorations */
+.float-shape {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.float-shape.circle {
+  width: 200px;
+  height: 200px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  top: 15%;
+  right: 10%;
+  animation: float 8s ease-in-out infinite;
+}
+
+.float-shape.bell {
+  top: 60%;
+  right: 20%;
+  font-size: 80px;
+  animation: float 6s ease-in-out infinite reverse;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-30px) rotate(10deg); }
+}
+
+/* ===== NAV ===== */
+.nav {
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  padding: 16px 40px;
+  z-index: 100;
+  display: flex;
+  gap: 32px;
+  overflow-x: auto;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+}
+
+.nav a {
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s;
+  position: relative;
+  padding: 4px 0;
+}
+
+.nav a:hover, .nav a.active {
+  color: var(--ink);
+}
+
+.nav a::before {
+  content: '◆';
+  margin-right: 8px;
+  color: var(--accent);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.nav a:hover::before, .nav a.active::before {
+  opacity: 1;
+}
+
+/* ===== SECTION ===== */
+section {
+  padding: 100px 40px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+  margin-bottom: 60px;
+  flex-wrap: wrap;
+}
+
+.section-number {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  color: var(--accent);
+  letter-spacing: 0.2em;
+}
+
+.section-title {
+  font-family: 'Shippori Mincho', serif;
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.section-desc {
+  font-size: 16px;
+  color: var(--muted);
+  max-width: 600px;
+  margin-top: 8px;
+}
+
+/* ===== OVERVIEW CARDS ===== */
+.overview {
+  background: var(--paper);
+  border-radius: 0;
+  position: relative;
+}
+
+.overview-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 40px;
+  position: relative;
+  transition: all 0.3s;
+}
+
+.overview-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 4px;
+  background: var(--accent);
+  transition: width 0.4s ease;
+}
+
+.overview-card:hover::before { width: 100%; }
+.overview-card:hover { transform: translateY(-4px); box-shadow: 8px 8px 0 var(--ink); }
+
+.overview-card-icon {
+  font-size: 32px;
+  margin-bottom: 16px;
+  display: inline-block;
+}
+
+.overview-card h3 {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 22px;
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.overview-card p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+/* ===== MEMBERS ===== */
+.members {
+  background: var(--bg-dark);
+  color: var(--paper);
+  max-width: none;
+  margin: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.members::before {
+  content: 'MEMBERS';
+  position: absolute;
+  top: 20px;
+  right: -50px;
+  font-family: 'Shippori Mincho', serif;
+  font-size: 250px;
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.03);
+  letter-spacing: -0.05em;
+  pointer-events: none;
+}
+
+.members-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.members .section-title { color: var(--paper); }
+
+.member-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.member-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 32px;
+  position: relative;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.member-card:hover {
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-4px);
+}
+
+.member-avatar {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Shippori Mincho', serif;
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 20px;
+  color: var(--bg-dark);
+}
+
+.member-card:nth-child(1) .member-avatar { background: var(--accent); color: white; }
+.member-card:nth-child(2) .member-avatar { background: var(--accent-2); color: white; }
+.member-card:nth-child(3) .member-avatar { background: var(--accent-3); }
+.member-card:nth-child(4) .member-avatar { background: var(--accent-4); color: white; }
+.member-card:nth-child(5) .member-avatar { background: var(--paper); }
+
+.member-card h3 {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 22px;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.member-role {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  color: var(--accent-3);
+  margin-bottom: 16px;
+  text-transform: uppercase;
+}
+
+.member-desc {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.7;
+}
+
+/* ===== TOPICS ACCORDION ===== */
+.topics-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+
+.topic {
+  background: var(--paper);
+  transition: background 0.2s;
+}
+
+.topic-header {
+  padding: 28px 32px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.2s;
+}
+
+.topic-header:hover { background: #faf7f0; }
+
+.topic-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  color: var(--accent);
+  font-weight: 700;
+  min-width: 40px;
+}
+
+.topic-title {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 20px;
+  font-weight: 700;
+  flex: 1;
+}
+
+.topic-toggle {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 24px;
+  color: var(--muted);
+  transition: transform 0.3s;
+  flex-shrink: 0;
+}
+
+.topic.open .topic-toggle { transform: rotate(45deg); color: var(--accent); }
+
+.topic-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+
+.topic.open .topic-body { max-height: 800px; }
+
+.topic-content {
+  padding: 0 32px 32px 96px;
+  font-size: 15px;
+  color: #444;
+  line-height: 1.9;
+}
+
+.topic-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  padding: 4px 10px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+
+/* ===== DIRECTION ===== */
+.direction-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: stretch;
+}
+
+.direction-card {
+  padding: 40px;
+  position: relative;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+}
+
+.direction-card.before {
+  background: var(--paper);
+}
+
+.direction-card.after {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.direction-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  margin-bottom: 16px;
+  opacity: 0.6;
+}
+
+.direction-card h3 {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 28px;
+  margin-bottom: 24px;
+  line-height: 1.3;
+}
+
+.direction-card ul {
+  list-style: none;
+}
+
+.direction-card li {
+  padding: 10px 0;
+  padding-left: 24px;
+  position: relative;
+  font-size: 14px;
+  line-height: 1.7;
+  border-bottom: 1px dashed currentColor;
+  opacity: 0.85;
+}
+
+.direction-card li:last-child { border-bottom: none; }
+
+.direction-card li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  font-weight: 700;
+}
+
+.direction-arrow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80px;
+  height: 80px;
+  background: var(--accent-3);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  z-index: 2;
+  border: 2px solid var(--ink);
+}
+
+/* ===== ACTIONS ===== */
+.actions {
+  background: var(--paper);
+  max-width: none;
+  margin: 0;
+}
+
+.actions-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.action-tabs {
+  display: flex;
+  gap: 2px;
+  margin-bottom: 40px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+
+.action-tab {
+  flex: 1;
+  min-width: 140px;
+  background: var(--bg);
+  border: none;
+  padding: 18px 20px;
+  cursor: pointer;
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s;
+  color: var(--muted);
+  text-align: left;
+}
+
+.action-tab.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.action-tab-name {
+  display: block;
+  font-family: 'Shippori Mincho', serif;
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.action-tab-count {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+.action-panels {
+  position: relative;
+}
+
+.action-panel {
+  display: none;
+}
+
+.action-panel.active {
+  display: block;
+  animation: fadeIn 0.4s;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.action-list {
+  display: grid;
+  gap: 12px;
+}
+
+.action-item {
+  background: var(--bg);
+  padding: 20px 24px;
+  border-left: 4px solid var(--accent);
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  font-size: 14px;
+  line-height: 1.7;
+  transition: all 0.2s;
+}
+
+.action-item:hover {
+  background: #ebe6db;
+  transform: translateX(4px);
+}
+
+.action-check {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--ink);
+  flex-shrink: 0;
+  margin-top: 3px;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.action-check.checked {
+  background: var(--accent-4);
+  border-color: var(--accent-4);
+}
+
+.action-check.checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.action-item.done .action-text {
+  text-decoration: line-through;
+  opacity: 0.5;
+}
+
+/* Color variants for each owner */
+.action-panel[data-owner="ryosei"] .action-item { border-left-color: var(--accent); }
+.action-panel[data-owner="tykuma"] .action-item { border-left-color: var(--accent-2); }
+.action-panel[data-owner="th0ma"] .action-item { border-left-color: var(--accent-4); }
+.action-panel[data-owner="others"] .action-item { border-left-color: var(--accent-3); }
+.action-panel[data-owner="all"] .action-item { border-left-color: var(--ink); }
+
+/* ===== TIMELINE ===== */
+.timeline {
+  position: relative;
+  padding-left: 40px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 12px;
+  bottom: 12px;
+  width: 2px;
+  background: var(--line);
+}
+
+.timeline-item {
+  position: relative;
+  padding-bottom: 32px;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -38px;
+  top: 8px;
+  width: 16px;
+  height: 16px;
+  background: var(--paper);
+  border: 3px solid var(--accent);
+  border-radius: 50%;
+}
+
+.timeline-time {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: 0.15em;
+  margin-bottom: 6px;
+}
+
+.timeline-title {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.timeline-desc {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  padding: 60px 40px;
+  background: var(--ink);
+  color: var(--paper);
+  text-align: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.15em;
+}
+
+footer .footer-mark {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 24px;
+  margin-bottom: 16px;
+  color: var(--accent-3);
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+  .hero { padding: 40px 24px; }
+  section { padding: 60px 24px; }
+  .nav { padding: 12px 24px; gap: 20px; }
+  .direction-grid { grid-template-columns: 1fr; }
+  .direction-arrow { 
+    position: relative;
+    top: auto; left: auto; transform: none;
+    margin: 8px auto;
+  }
+  .topic-content { padding: 0 24px 24px 24px; }
+  .float-shape.circle { width: 120px; height: 120px; }
+  .hero-meta { gap: 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="float-shape circle"></div>
+  <div class="float-shape bell">🔔</div>
+  <div class="hero-tag">PROJECT MEETING / 2026</div>
+  <h1>
+    ドラえもん<span class="accent">AI</span><br>
+    プロジェクト
+  </h1>
+  <p class="hero-subtitle">
+    ADHD・障害のある人々を支援するAIエージェント開発から、福祉施設コンサル、中小企業向けAI秘書サービスへ。チームで模索した3時間の方向性検討の記録。
+  </p>
+  <div class="hero-meta">
+    <div class="hero-meta-item">
+      <span>DURATION</span>
+      <span>3時間</span>
+    </div>
+    <div class="hero-meta-item">
+      <span>MEMBERS</span>
+      <span>5名</span>
+    </div>
+    <div class="hero-meta-item">
+      <span>TOPICS</span>
+      <span>17件</span>
+    </div>
+    <div class="hero-meta-item">
+      <span>ACTION ITEMS</span>
+      <span>50+</span>
+    </div>
+  </div>
+  <div class="hero-scroll">↓ SCROLL TO EXPLORE</div>
+</section>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#overview">概要</a>
+  <a href="#members">メンバー</a>
+  <a href="#direction">方向性</a>
+  <a href="#topics">議論トピック</a>
+  <a href="#actions">アクション</a>
+  <a href="#summary">まとめ</a>
+</nav>
+
+<!-- OVERVIEW -->
+<section id="overview">
+  <div class="section-header">
+    <div>
+      <div class="section-number">— 01 / OVERVIEW</div>
+      <h2 class="section-title">プロジェクト概要</h2>
+      <p class="section-desc">当初のコンセプトから、現実的なビジネスモデル設計への進化</p>
+    </div>
+  </div>
+  
+  <div class="overview-grid">
+    <div class="overview-card">
+      <div class="overview-card-icon">🎯</div>
+      <h3>当初のビジョン</h3>
+      <p>ADHDや障害のある人々の生活を支援する「ドラえもん」のようなAIエージェントを作る。誰もが自分の「やりたいこと」で生きていける世界を目指す。</p>
+    </div>
+    <div class="overview-card">
+      <div class="overview-card-icon">🔄</div>
+      <h3>方向転換</h3>
+      <p>福祉施設へのコンサルティング、中小企業向けAI秘書サービスへ。「ドラえもん」という名前は使えないため、新キャラクター（設営もん等）を開発。</p>
+    </div>
+    <div class="overview-card">
+      <div class="overview-card-icon">💼</div>
+      <h3>ビジネスモデル</h3>
+      <p>BtoG / BtoBへの展開。利益最大化ではなく、経済的に持続可能な仕組みの構築を重視。NPO法人化や助成金の活用も検討。</p>
+    </div>
+    <div class="overview-card">
+      <div class="overview-card-icon">🧩</div>
+      <h3>技術アプローチ</h3>
+      <p>オープンソース(Claude Code)、ローカルAI(Gemma)を活用しコスト最小化。LINE等の既存インターフェースで初心者でも使えるAIを目指す。</p>
+    </div>
+  </div>
+</section>
+
+<!-- MEMBERS -->
+<section class="members" id="members">
+  <div class="members-inner">
+    <div class="section-header">
+      <div>
+        <div class="section-number">— 02 / TEAM</div>
+        <h2 class="section-title">プロジェクトメンバー</h2>
+        <p class="section-desc" style="color: rgba(255,255,255,0.6);">それぞれの強みを活かした役割分担</p>
+      </div>
+    </div>
+
+    <div class="member-grid">
+      <div class="member-card">
+        <div class="member-avatar">今</div>
+        <h3>今井涼晴</h3>
+        <div class="member-role">PROJECT LEAD</div>
+        <div class="member-desc">プロジェクト主導者。ビジョン設計、IPの世界観構築、現場ヒアリング、施策検討。「やりたいことで生きていく世界」を理想に掲げる。</div>
+      </div>
+      <div class="member-card">
+        <div class="member-avatar">T</div>
+        <h3>Tykuma</h3>
+        <div class="member-role">TECH / ENGINEERING</div>
+        <div class="member-desc">ソフト・ハード開発担当。ローカルAI調査、サーバー構築、フレームワーク設計、デモ作成。技術的な土台を担う。</div>
+      </div>
+      <div class="member-card">
+        <div class="member-avatar">th</div>
+        <h3>th0ma</h3>
+        <div class="member-role">OPERATIONS</div>
+        <div class="member-desc">組織運営・実務面担当。資金計画、福祉施設リサーチ、AIキャラ設計、マーケティング戦略を担当。</div>
+      </div>
+      <div class="member-card">
+        <div class="member-avatar">あ</div>
+        <h3>ひらおかあい</h3>
+        <div class="member-role">STORY / WORLD-BUILDING</div>
+        <div class="member-desc">物語・世界観構築担当。ハリーポッター級の規模でのストーリー設計、新キャラクター（設営もん等）のプロトタイプ案作成。</div>
+      </div>
+      <div class="member-card">
+        <div class="member-avatar">は</div>
+        <h3>はるぴよ</h3>
+        <div class="member-role">VISUAL / ILLUSTRATION</div>
+        <div class="member-desc">プロジェクトのビジュアル・イラスト作成担当。世界観を視覚的に表現する。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIRECTION -->
+<section id="direction">
+  <div class="section-header">
+    <div>
+      <div class="section-number">— 03 / PIVOT</div>
+      <h2 class="section-title">方向転換</h2>
+      <p class="section-desc">フィードバックを経て見えてきた、現実的な事業の形</p>
+    </div>
+  </div>
+
+  <div class="direction-grid">
+    <div class="direction-card before">
+      <div class="direction-label">BEFORE</div>
+      <h3>当初の構想</h3>
+      <ul>
+        <li>ADHD・障害のある人々向けAI</li>
+        <li>「ドラえもん」風キャラクター</li>
+        <li>誰でも使えるAIエージェント</li>
+        <li>BtoC直接サービス</li>
+        <li>ロボット・物理デバイス</li>
+      </ul>
+    </div>
+    <div class="direction-arrow">→</div>
+    <div class="direction-card after">
+      <div class="direction-label">AFTER</div>
+      <h3>現在の方向性</h3>
+      <ul>
+        <li>福祉施設へのコンサル・ツール提供</li>
+        <li>新キャラクター(設営もん等3人組)</li>
+        <li>中小企業向けAI秘書サービス</li>
+        <li>BtoG / BtoB展開</li>
+        <li>IP育成 + 既存AI(Claude/GPT)連携</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- TOPICS -->
+<section id="topics">
+  <div class="section-header">
+    <div>
+      <div class="section-number">— 04 / DISCUSSIONS</div>
+      <h2 class="section-title">議論の主要トピック</h2>
+      <p class="section-desc">クリックして詳細を展開できます</p>
+    </div>
+  </div>
+
+  <div class="topics-list" id="topicsList">
+    <!-- Topics will be injected by JS -->
+  </div>
+</section>
+
+<!-- ACTIONS -->
+<section class="actions" id="actions">
+  <div class="actions-inner">
+    <div class="section-header">
+      <div>
+        <div class="section-number">— 05 / NEXT STEPS</div>
+        <h2 class="section-title">アクションアイテム</h2>
+        <p class="section-desc">担当者ごとの次のステップ — タップでチェック可能</p>
+      </div>
+    </div>
+
+    <div class="action-tabs" id="actionTabs">
+      <button class="action-tab active" data-target="ryosei">
+        <span class="action-tab-name">今井涼晴</span>
+        <span class="action-tab-count">12 tasks</span>
+      </button>
+      <button class="action-tab" data-target="tykuma">
+        <span class="action-tab-name">Tykuma</span>
+        <span class="action-tab-count">15 tasks</span>
+      </button>
+      <button class="action-tab" data-target="th0ma">
+        <span class="action-tab-name">th0ma</span>
+        <span class="action-tab-count">7 tasks</span>
+      </button>
+      <button class="action-tab" data-target="others">
+        <span class="action-tab-name">その他メンバー</span>
+        <span class="action-tab-count">4 tasks</span>
+      </button>
+      <button class="action-tab" data-target="all">
+        <span class="action-tab-name">全員共通</span>
+        <span class="action-tab-count">5 tasks</span>
+      </button>
+    </div>
+
+    <div class="action-panels">
+      <div class="action-panel active" data-owner="ryosei">
+        <div class="action-list" id="ryoseiActions"></div>
+      </div>
+      <div class="action-panel" data-owner="tykuma">
+        <div class="action-list" id="tykumaActions"></div>
+      </div>
+      <div class="action-panel" data-owner="th0ma">
+        <div class="action-list" id="th0maActions"></div>
+      </div>
+      <div class="action-panel" data-owner="others">
+        <div class="action-list" id="othersActions"></div>
+      </div>
+      <div class="action-panel" data-owner="all">
+        <div class="action-list" id="allActions"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUMMARY -->
+<section id="summary">
+  <div class="section-header">
+    <div>
+      <div class="section-number">— 06 / CONCLUSION</div>
+      <h2 class="section-title">会議の流れ</h2>
+      <p class="section-desc">3時間にわたる議論の主要マイルストーン</p>
+    </div>
+  </div>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-time">SESSION 01</div>
+      <div class="timeline-title">プロジェクト方向性の検討</div>
+      <div class="timeline-desc">ADHD支援AIから福祉施設導入への方向転換を検討。利益最大化ではなく、持続可能な仕組み構築を確認。</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">SESSION 02</div>
+      <div class="timeline-title">フィジカル製品とキャラクター開発</div>
+      <div class="timeline-desc">ロボット・モバイル端末の検討。「ドラえもん」は使えないため、新キャラクター3人組構成を決定。</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">SESSION 03</div>
+      <div class="timeline-title">技術アプローチの検討</div>
+      <div class="timeline-desc">ローカルAI(Gemma)、オープンソースClaude Code、プラグイン型アーキテクチャを議論。LINE経由の導入を支持。</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">SESSION 04</div>
+      <div class="timeline-title">中小企業向けAI秘書への着地</div>
+      <div class="timeline-desc">業務引き継ぎ・標準化を支援するAI秘書サービスを優先。社長レベルへの拡張は将来検討。</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">SESSION 05</div>
+      <div class="timeline-title">IPと世界観の深化</div>
+      <div class="timeline-desc">Claude/ChatGPTを活用しIPを育成。世界観構築をリードする役割分担を確認。</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">CONCLUSION</div>
+      <div class="timeline-title">理想と現実のバランス</div>
+      <div class="timeline-desc">「やりたいことで生きていく世界」というビジョンを再確認。リーダーシップと自主性のバランスを今後の課題に。</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-mark">🔔</div>
+  <div>DORAEMON AI PROJECT × MEETING SUMMARY</div>
+  <div style="margin-top: 8px; opacity: 0.5;">"やりたいことで生きていく世界へ"</div>
+</footer>
+
+<script>
+// Topics data
+const topics = [
+  { title: 'プロジェクト方向性の検討', content: 'ADHDなどの障害を持つ人々の生活改善を目的とした「ドラえもんのようなAI」の作成が当初の目的だったが、フィードバックにより福祉施設への導入が提案された。利益最大化ではなく、経済的に持続可能な仕組みの重要性を確認。', tags: ['方向性', '福祉施設', 'ビジョン'] },
+  { title: 'AIを活用したフィジカル製品開発', content: 'ドラえもんをモチーフにしたキャラクターを使用したロボットやモバイル端末の開発を検討。子供に受ける製品としての可能性に焦点。th0maは組織的な資金管理の専門知識を提供することを表明。', tags: ['ハードウェア', 'キャラクター', '子供向け'] },
+  { title: 'AIキャラクター開発', content: 'ドラえもんという名前が使えないため、新キャラクター作成を提案。3人組み構成、ADHDの特徴を表現する方法を議論。「設営もん」など新規キャラクターの設定を進める。', tags: ['IP', 'キャラクター設計', '3人組'] },
+  { title: 'AI活用ソフトウェア開発', content: 'TykumaはローカルAI(特にGemma)について説明。各自が自分のAIを接続できるプラグイン型アプローチを提案。オープンソースのClaude Codeを活用し、開発コストを最小限に抑える方法を検討。', tags: ['Gemma', 'Claude Code', 'プラグイン型'] },
+  { title: 'AIエージェント開発検討', content: 'Slack、Outlook、カレンダーを統合した単一のインターフェース作成を提案。LINEを使用したシンプルなインターフェース開発を支持。年配の社長や中小企業経営者向けAI秘書の可能性に言及。', tags: ['LINE', '統合UI', '中小企業'] },
+  { title: '中小企業向けAIサービス開発計画', content: '中小企業の社長や秘書を対象としたAIサービス開発を議論。業務引き継ぎや標準化を通じて、仕事を辞めたい人々を支援。秘書AIから開発を始め、後に社長レベルまで拡張する可能性を検討。', tags: ['中小企業', 'AI秘書', '業務標準化'] },
+  { title: '秘書AI開発の具体化', content: 'Tykumaは安価なサーバーを設定し、最小限のモデルを構築できることを提案。今井涼晴は既存のAIを教えさせることで開発を加速させたいと述べ、ローカルAIとしてパソコンにインストールできる形式を希望。', tags: ['秘書AI', 'ローカルAI', 'サーバー'] },
+  { title: 'AI支援ツール活用戦略', content: '完全に新しいアプリを作るより、既存AIツールを活用することの重要性を強調。目標ユーザーが実際にAIを日々の生活に組み込むまでの「支援」という概念について議論。', tags: ['既存ツール活用', 'ユーザー支援'] },
+  { title: 'AI社会貢献の可能性検討', content: '寮生がAIにポジティブだが、助けられる人数は限られている。AIを導入したい施設の解像度が低く、より明確な議論が必要。NPO法人化、国からの助成金を活用したAI教育プログラムを提案。', tags: ['NPO', '助成金', '社会貢献'] },
+  { title: 'ADHD支援ビジネスモデルの検討', content: 'B型事業所での社会的接点の重要性とAI支援の可能性。シンプルな作業で人々が成果を実感できるようにすることを強調。既存福祉施設でのAI導入の現状調査の必要性を確認。', tags: ['ADHD', 'B型事業所', 'ビジネスモデル'] },
+  { title: 'AI秘書キャラクター設計', content: 'AI秘書はより厳しめで実用的なアプローチを選択。AIが人間からのフィードバックで性格が変化する可能性に言及。デモ用モックアップを作成し、ChatGPT等の既存AI機能を活用した基本機能を実装。', tags: ['キャラ設計', '厳しめAI', 'モックアップ'] },
+  { title: 'プロジェクト開発計画', content: '最小限の機能セットで開始し、後から機能を拡張する方針。涼晴がプロジェクトの意思決定者として重要な役割を果たすことを強調。プロジェクトの成功のために涼晴の参加が不可欠と合意。', tags: ['MVP', '意思決定', 'プロジェクト管理'] },
+  { title: 'AI支援プロジェクト方向性', content: '「誰でもできる」プロジェクトではなく、実際に必要な人々に役立つものを作ることの重要性を強調。厳しい管理者や業務負担の重い人々を支援するための「厳しいAI」や秘書AIの概念を議論。', tags: ['ターゲット明確化', '厳しいAI'] },
+  { title: 'AI寮生支援サービス', content: '寮生がAIを自分で使い、生活を改善することを目指す。ドラえもんのようなキャラクターを通じてAIの普及を図る。AIエージェント開発より、実際に使いたいユーザーが自発的にAIを利用することの重要性を強調。', tags: ['寮生', 'AI普及', '自発的利用'] },
+  { title: '秘書AI開発計画', content: '既存のAI(クロードやChatGPT)を活用してIPを育成し、パーソナライズされた秘書機能を提供。th0maがIPの世界観作成を担当し、TykumaがそのIPを基に様々な端末やサービスを開発する役割分担を決定。', tags: ['IP育成', '役割分担', 'パーソナライズ'] },
+  { title: 'プロジェクト方向性議論', content: '今井涼晴の「やりたいことで生きていく世界を作りたい」という理想を共有。Tykumaとth0maはリーダーシップとメンバーの自主性のバランスへの懸念を表明。個人的な経験がプロジェクト方向性に与える影響も議論。', tags: ['ビジョン', 'リーダーシップ', '自主性'] },
+  { title: 'ドラえもん世界観の構築', content: 'ドラえもんの物語や世界観についてHTMLなどでまとめ、メンバーに共有予定。世界観や仕組みに魅力を感じるメンバーを集め、仕組み化を進める。ハルピオはビジュアル作成を担当。', tags: ['世界観', 'チームビルディング', 'ビジュアル'] }
+];
+
+// Actions data
+const actions = {
+  ryosei: [
+    '福祉施設等へのAIエージェント導入や活用方法についてのフィードバックをまとめ、施策検討',
+    'プロジェクトの方向性(お金を稼ぐ仕組み、BtoG/BtoBへの展開等)について具体案をまとめる',
+    'オープンソースのClaude CodeやローカルAI(Gemma等)の調査・検証を行う',
+    'AIやクラウドコードを活用したサポートサービス案の具体化(ADHD等のサポートAIの方向性含む)',
+    'ADHD・鬱状態向けAIエージェントの具体的なニーズ・ボトルネックを整理',
+    'LINEインターフェースを用いたAIエージェントの使い方を測定し、初心者向けガイドを作成',
+    'AIエージェントのインターフェース(特にLINE上)の課題を整理し、改善案をまとめる',
+    'ミーティング録音内容をもとに、要件をまとめてTykumaに渡す',
+    '「秘書AI」のローカル版や既存AIの活用について、社長や秘書へのヒアリングを行う',
+    '目の前の人を助けるためのAI(秘書AI等)の具体的なターゲット層やニーズを明確化',
+    '競合マップを作成し、AIを導入している福祉施設や関連サービスについて調査・整理',
+    'IP(キャラクター・ストーリー等)の世界観をさらに深化・拡充し、ビジョンをリード',
+    'ドラえもんの物語や世界観について、HTMLなどでまとめてメンバーに共有'
+  ],
+  tykuma: [
+    'AIエージェント(ドラえもん等)のソフト開発およびハードウェア(フィジカルAI)への展開を検討・試作',
+    '枠組み(ソフトウェアの土台部分)の設計・作成を進め、各種AI(GPT等)を容易に連携できる仕組みを検討',
+    'ローカルAI(Gemma等)の最新動向を引き続き調査し、チームにフィードバック',
+    'セキュリティやデータ管理について、Laravel等のフレームワークやサーバー構成案を検討',
+    'AI秘書のセキュリティ・受け入れテストの実施計画をまとめる(開発後段階で実施予定)',
+    '安価なサーバーを立ち上げ、最小限のモデルをソフトで組み、ログイン状態で今井涼晴に提供',
+    '録音内容をまとめ、要件を整理する',
+    '今井涼晴からの要件内容に基づき、必要であればデモ作成をサポート',
+    'サーバー環境を整備し、共通開発/テスト環境を検討・提案',
+    'ChatGPT等のAPIを活用した、メッセージや時報機能など最小限のモックアップを作成',
+    'ランディングコストやAPI利用時のコスト構造について調査し、実用的な運用案をまとめる',
+    '最小モデル(画像最適化ツール等)の作成を進める',
+    '寮生さんに、使いたいソフトやニーズを具体的に書き出してもらう',
+    'エンジニアチームの拡大やメンバー集めについて検討',
+    '保育園や施設向けのシフト管理・バグチェック等、AI・クラウド連携システム事例をまとめる'
+  ],
+  th0ma: [
+    'プロジェクトの現実的運営・資金計画・組織的な進め方についてサポート',
+    '福祉施設等へのコンサルティングや施設側・利用者側へのサービスの具体化',
+    'ビー型事業所や生活保護制度について、ADHD等の障害を抱える人々がAIを活用して収入を得る可能性を調査',
+    'グループの継続的な活動・議論の場を設ける方法を検討(例:定期ミーティング)',
+    'マーケティング方法やSEO、バズらせ方について検討・情報収集',
+    'AIアシスタント(秘書AI)のキャラクターやアプローチ方法(厳しい/優しい等)について具体的な設計案をまとめる',
+    '寮生や中小企業の実際の業務フローを観察・記録し、AIによる業務標準化のプロトタイプ設計を検討'
+  ],
+  others: [
+    '【ひらおかあい】物語や世界観作りをハリーポッター並みの規模で構築し、子供達のアイデアも取り入れる',
+    '【ひらおかあい】新キャラ(設営もん等)の設定、主要キャラ3名のプロトタイプ案、性格の分類案をまとめる',
+    '【あきたけ】プロジェクトの計画表・ロードマップ等の具体的な計画管理方法を提案する',
+    '【はるぴよ】プロジェクトのビジュアル(イラスト等)の作成・共有'
+  ],
+  all: [
+    '自身の関与度やコミットメントについて今後も情報共有し、役割分担を調整する',
+    'キャラクター設定やサービス内容について、次回までにアイデアや要素を出し合い、整理する',
+    'ターゲットユーザー(高齢者、ADHD、知的障害者等)や具体的なユースケースについての仮説・アイデアを整理',
+    'ツールやサービスのペルソナ(対象ユーザー像)を具体的に考える',
+    '役割分担に基づき、IP育成・ビジネス開発・技術検証をそれぞれ進め、必要に応じて情報・進捗を共有'
+  ]
+};
+
+// Build topics
+const topicsList = document.getElementById('topicsList');
+topics.forEach((topic, i) => {
+  const num = String(i + 1).padStart(2, '0');
+  const el = document.createElement('div');
+  el.className = 'topic';
+  el.innerHTML = `
+    <div class="topic-header">
+      <span class="topic-num">${num}</span>
+      <span class="topic-title">${topic.title}</span>
+      <span class="topic-toggle">+</span>
+    </div>
+    <div class="topic-body">
+      <div class="topic-content">
+        ${topic.content}
+        <div class="topic-tags">
+          ${topic.tags.map(t => `<span class="tag">#${t}</span>`).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+  el.querySelector('.topic-header').addEventListener('click', () => {
+    el.classList.toggle('open');
+  });
+  topicsList.appendChild(el);
+});
+
+// Build action lists
+function buildActionList(containerId, items) {
+  const container = document.getElementById(containerId);
+  items.forEach(text => {
+    const item = document.createElement('div');
+    item.className = 'action-item';
+    item.innerHTML = `
+      <div class="action-check"></div>
+      <div class="action-text">${text}</div>
+    `;
+    item.querySelector('.action-check').addEventListener('click', () => {
+      item.classList.toggle('done');
+      item.querySelector('.action-check').classList.toggle('checked');
+    });
+    container.appendChild(item);
+  });
+}
+
+buildActionList('ryoseiActions', actions.ryosei);
+buildActionList('tykumaActions', actions.tykuma);
+buildActionList('th0maActions', actions.th0ma);
+buildActionList('othersActions', actions.others);
+buildActionList('allActions', actions.all);
+
+// Action tabs
+const tabs = document.querySelectorAll('.action-tab');
+const panels = document.querySelectorAll('.action-panel');
+tabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    const target = tab.dataset.target;
+    tabs.forEach(t => t.classList.remove('active'));
+    panels.forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    document.querySelector(`.action-panel[data-owner="${target}"]`).classList.add('active');
+  });
+});
+
+// Nav active state
+const navLinks = document.querySelectorAll('.nav a');
+const sections = document.querySelectorAll('section[id]');
+
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(section => {
+    const top = section.offsetTop - 100;
+    if (window.scrollY >= top) current = section.id;
+  });
+  navLinks.forEach(link => {
+    link.classList.remove('active');
+    if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+  });
+});
+
+// Smooth scroll
+navLinks.forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(link.getAttribute('href'));
+    if (target) {
+      window.scrollTo({
+        top: target.offsetTop - 60,
+        behavior: 'smooth'
+      });
+    }
+  });
+});
+
+// Intersection observer for reveal animations
+const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, observerOptions);
+
+document.querySelectorAll('.overview-card, .member-card, .topic, .timeline-item').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+  revealObserver.observe(el);
+});
+</script>
+
+</body>
+</html>
